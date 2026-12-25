@@ -12,7 +12,7 @@ export default function Toolkit() {
     >
       <dl className="kit">
         <div className="kit-row kit-row--creds">
-          <dt className="kit-area">Licenses</dt>
+          <dt className="kit-area">Licenses in progress</dt>
           <dd className="kit-items">
             {credentials.map((c) => (
               <span className="kit-cred" key={c.name}>
