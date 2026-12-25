@@ -36,7 +36,7 @@ export const flying = {
   body: [
     "I'm ranked fourth-fastest among Purdue's collegiate FPV pilots. Most of that comes from over 100 hours in the simulator, drilling racing lines, throttle control and precise maneuvering at speed.",
     'Off the course I help with the practical side of running a team: equipment setup, race strategy, organizing practices, and managing RF interference when analog FPV and DJI systems are flying in the same space.',
-    'The scheduling and flight-time problems I kept running into at practice turned into my LaunchPad project, which I cover under Experience.',
+    'My LaunchPad project is about drones too. I built a system that finds them in video, and you can read about it under Work.',
   ],
   photo: {
     src: 'images/fpv-racing.jpg',
@@ -61,10 +61,95 @@ export const flying = {
 //   badge     the short proof line on the card
 //   glance    the at-a-glance panel at the top of the project page
 //   body      the write-up, one heading and paragraph per section
+//   figs      optional on a body section: [{ src, alt, cap }] shows images under that paragraph
 //   learned   left empty on purpose. Write it in your own words and a
 //             "What I learned" section appears on that project's page.
 //   image     drop a photo or screenshot at public/<image> and it replaces the drawing
 export const projects = [
+  {
+    slug: "high-speed-quad",
+    featured: true,
+    kind: "Aerodynamics and CAD",
+    title: "High-speed quadcopter",
+    summary:
+      "A 5 inch quad I'm designing to reach 250 km/h on a 6S battery. CFD on the first version showed the tail was the problem, so I redesigned the back half around it.",
+    badge: "250 km/h goal",
+    when: "Nov 2026 – Present",
+    where: "Personal project",
+    glance: [
+      ["Role", "Designed it"],
+      ["Goal", "250 km/h on 6S"],
+      ["Long term", "400 km/h"],
+      ["V1 drag", "21.2 N in CFD"],
+      ["Tools", "Fusion 360, Autodesk CFD"],
+      ["Status", "Printing V2 parts"],
+    ],
+    body: [
+      {
+        h: "Testing V1",
+        p: "I modeled V1 in Fusion 360 and ran it in Autodesk CFD at 250 km/h, in a 1 by 1 by 3 meter virtual wind tunnel with no propellers. It came out at 21.2 N of drag. The slow air trailing behind the body started right at the cut-off tail, so that became the first thing to fix.",
+        figs: [{ src: "images/hs-quad-cfd.jpg", alt: "CFD plot of air speed around V1, with a long wake of slow air behind the tail", cap: "Air speed around V1. Red is fast, blue is slow, and the air flows from top to bottom." }],
+      },
+      {
+        h: "What changed in V2",
+        p: "I extended the tail to a point, added a tapered fairing behind each arm and put a cone behind each motor. The side openings are gone, and the GPS moved from the tail to the nose, where it can see the sky in hover.",
+        figs: [{ src: "images/hs-quad-v1-v2.jpg", alt: "V1 and V2 side by side with the tail, arms and motors labeled", cap: "V1 and V2 at the same scale." }],
+      },
+      {
+        h: "Fitting it together",
+        p: "Everything has to fit in a narrow body, stay rigid and leave the outside smooth. I'm 3D printing the parts now, along with small test rings to get the fit between them right.",
+        figs: [
+          { src: "images/hs-quad-cutaway.jpg", alt: "Cutaway of V2 showing the camera, GPS, battery, carbon plate and electronics", cap: "Cutaway of V2." },
+          { src: "images/hs-quad-prints.jpg", alt: "3D printed nose, body section, camera ring and test rings on a printer bed", cap: "Nose, body section, camera and GPS ring, and test rings." },
+        ],
+      },
+      {
+        h: "Next",
+        p: "I haven't simulated V2 yet. It will run at the same speed and in the same tunnel as V1, so I can tell whether the changes really cut the drag.",
+      },
+    ],
+    tags: ["Fusion 360", "Autodesk CFD", "Aerodynamics", "3D Printing", "6S"],
+    links: [],
+    image: "images/high-speed-quad.jpg",
+    learned: '',
+  },
+  {
+    slug: "drone-detection",
+    featured: true,
+    kind: "Computer vision",
+    title: "Drone detection system",
+    summary:
+      "A computer vision model I trained to find drones in video, built through Purdue LaunchPad and presented at its December 2026 demo day.",
+    badge: "LaunchPad project",
+    when: "Sep 2026 – Present",
+    where: "Purdue LaunchPad",
+    glance: [
+      ["Role", "Built and trained it"],
+      ["Program", "Purdue LaunchPad"],
+      ["Model", "YOLO26s"],
+      ["Trained on", "5,200 images"],
+      ["Labeled", "About 530 frames"],
+      ["Tools", "Python, PyTorch, Roboflow"],
+    ],
+    body: [
+      {
+        h: "Training it",
+        p: "I trained a YOLO26s model in PyTorch to find drones in video, using 5,200 training images. I also sampled 4K chase footage at 5 frames per second and labeled about 530 frames of it myself in Roboflow. In a lot of those frames the drone is only a tiny speck.",
+      },
+      {
+        h: "Finding where it fails",
+        p: "I wrote inference tests in Python to see where the model breaks down. They showed it was missing drones that were only 20 to 30 pixels across.",
+      },
+      {
+        h: "Cutting false alarms",
+        p: "The model also flagged things that weren't drones. I retrained it on bird images and scenes with no drone in them to bring those false alarms down.",
+      },
+    ],
+    tags: ["Python", "PyTorch", "YOLO", "Roboflow", "Computer Vision"],
+    links: [],
+    image: "images/drone-detection.jpg",
+    learned: '',
+  },
   {
     slug: "nsds-drone-team",
     featured: true,
@@ -352,13 +437,13 @@ export const cadGallery = [
 
 export const work = [
   {
-    when: 'Sep 2026 – Present',
+    when: 'Sep 2026 – Dec 2026',
     org: 'Purdue LaunchPad',
     role: 'Mentee in a selective entrepreneurship program',
     points: [
       'Selected for a competitive program with roughly a 30% acceptance rate.',
-      'Building a software concept for the scheduling and flight-time coordination problems I see in collegiate drone racing.',
-      'Running customer discovery, validating what teams actually need, and prototyping scheduling workflows.',
+      'Built a drone detection system in Python and PyTorch, training a YOLO26s model on 5,200 images and labeling about 530 frames myself.',
+      'Wrote tests that exposed missed drones 20 to 30 pixels across, retrained to reduce false alarms, and presented at the December demo day.',
     ],
   },
   {
