@@ -14,18 +14,18 @@ export const site = {
     "First-year engineering student at Purdue and FPV racer on the university's drone racing team. I'm looking for a summer 2027 internship building unmanned systems.",
 }
 
-// Licenses. They show as badges in the hero, rows in the Flying stats, and the first row of Skills.
+// Licenses in progress, with expected dates matching the resume. When you pass one, drop the date. They show as badges in the hero, rows in the Flying stats, and the first row of Skills.
 // `id` is optional: add your ham call sign or Part 107 certificate number and it shows on the badge.
 export const credentials = [
   {
-    short: 'FAA Part 107',
-    name: 'FAA Part 107 Remote Pilot Certificate',
-    note: 'Certified to fly drones commercially in the US.',
+    short: 'FAA Part 107 · Expected Jan 2027',
+    name: 'FAA Part 107 Remote Pilot Certificate (expected January 2027)',
+    note: 'Part 107 covers flying drones commercially in the US.',
     id: '',
   },
   {
-    short: 'FCC Ham Radio · Technician',
-    name: 'FCC Amateur Radio License (Technician Class)',
+    short: 'FCC Ham Radio · Expected Feb 2027',
+    name: 'FCC Amateur Radio License, Technician Class (expected February 2027)',
     note: 'Technician privileges cover the 5.8 GHz amateur band that analog FPV video runs on.',
     id: '',
   },
@@ -34,7 +34,7 @@ export const credentials = [
 export const flying = {
   lede: 'I race FPV for Purdue in the Collegiate Drone Racing Association.',
   body: [
-    "Since the season started I've held the third-fastest spot in our team standings. Most of that comes from over 100 hours in the simulator, drilling racing lines, throttle control and precise maneuvering at speed.",
+    "I'm ranked fourth-fastest among Purdue's collegiate FPV pilots. Most of that comes from over 100 hours in the simulator, drilling racing lines, throttle control and precise maneuvering at speed.",
     'Off the course I help with the practical side of running a team: equipment setup, race strategy, organizing practices, and managing RF interference when analog FPV and DJI systems are flying in the same space.',
     'The scheduling and flight-time problems I kept running into at practice turned into my LaunchPad project, which I cover under Experience.',
   ],
@@ -44,13 +44,13 @@ export const flying = {
   },
   // Rendered like a Betaflight post-flight stats screen
   stats: [
-    ['Team rank', 'P3'],
+    ['Team rank', 'P4'],
     ['Sim time', '100+ h'],
     ['League', 'CDRA'],
     ['Team', 'Purdue'],
     ['On team since', 'Aug 2026'],
-    ['Part 107', 'Certified'],
-    ['Ham radio', 'Technician'],
+    ['Part 107', 'Exp. Jan 2027'],
+    ['Ham radio', 'Exp. Feb 2027'],
   ],
 }
 
@@ -366,7 +366,7 @@ export const work = [
     org: 'Purdue Collegiate Drone Racing',
     role: 'FPV drone racer, Collegiate Drone Racing Association',
     points: [
-      'Consistently ranked third-fastest in team standings since the start of the season.',
+      "Ranked fourth-fastest among Purdue's collegiate FPV pilots.",
       '100+ hours of simulator practice on racing lines, throttle control and precision maneuvering.',
       'Work with other pilots on equipment setup, race strategy, practice organization and RF interference between FPV and DJI systems.',
     ],

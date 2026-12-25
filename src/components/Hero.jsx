@@ -40,7 +40,7 @@ export default function Hero({ link }) {
           <span>{site.last}</span>
         </h1>
         <p className="hero-line">{site.heroLine}</p>
-        <ul className="hero-creds" aria-label="Licenses">
+        <ul className="hero-creds" aria-label="Licenses in progress">
           {credentials.map((c) => (
             <li key={c.name} title={c.name}>
               <span className="cred-tick" aria-hidden="true" />
