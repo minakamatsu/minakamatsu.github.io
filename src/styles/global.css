@@ -1753,6 +1753,42 @@ main:focus {
 .case-learned p {
   color: var(--bone);
 }
+.case-figs {
+  grid-column: 2;
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+.case-figs--pair {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.case-figs figure {
+  margin: 0;
+}
+.case-figs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.case-figs figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--steel);
+}
+@media (max-width: 900px) {
+  .case-figs {
+    grid-column: 1;
+  }
+}
+@media (max-width: 560px) {
+  .case-figs--pair {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 900px) {
   .case-top {
     grid-template-columns: 1fr;

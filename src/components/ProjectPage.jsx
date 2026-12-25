@@ -1,4 +1,5 @@
 import ProjectVisual from './ProjectVisual'
+import { asset } from '../lib/asset'
 import ProjectCta from './ProjectCta'
 import { projectBySlug } from '../data/routes'
 
@@ -60,6 +61,16 @@ export default function ProjectPage({ slug, link }) {
               <section className="case-sec" key={s.p.slice(0, 32)}>
                 <h2 className="case-h">{s.h}</h2>
                 <p>{s.p}</p>
+                {s.figs?.length ? (
+                  <div className={`case-figs${s.figs.length > 1 ? ' case-figs--pair' : ''}`}>
+                    {s.figs.map((f) => (
+                      <figure key={f.src}>
+                        <img src={asset(f.src)} alt={f.alt} loading="lazy" />
+                        <figcaption>{f.cap}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ))}
             {p.learned ? (
