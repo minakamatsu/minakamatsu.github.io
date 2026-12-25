@@ -55,6 +55,9 @@ export default function Nav({ link, route }) {
             {label}
           </a>
         ))}
+        <a href={asset(site.portfolio)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          Portfolio
+        </a>
         <a className="nav-resume" href={asset(site.resume)} download="Min-Naing_Akamatsu_Resume.pdf">
           Resume
         </a>

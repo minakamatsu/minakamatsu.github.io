@@ -10,6 +10,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/minakamatsu',
   github: 'https://github.com/minakamatsu',
   resume: 'resume.pdf',
+  portfolio: 'portfolio.pdf',
   heroLine:
     "First-year engineering student at Purdue and FPV racer on the university's drone racing team. I'm looking for a summer 2027 internship building unmanned systems.",
 }

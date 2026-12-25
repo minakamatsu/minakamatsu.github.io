@@ -30,6 +30,11 @@ export default function Contact() {
               Download resume
             </a>
           </li>
+          <li>
+            <a href={asset(site.portfolio)} target="_blank" rel="noreferrer">
+              View portfolio
+            </a>
+          </li>
         </ul>
       </div>
     </section>
