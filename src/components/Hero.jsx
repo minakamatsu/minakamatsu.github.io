@@ -53,6 +53,9 @@ export default function Hero({ link }) {
           <a className="btn btn-signal" href={asset(site.resume)} download="Min-Naing_Akamatsu_Resume.pdf">
             Download resume
           </a>
+          <a className="btn btn-ghost" href={asset(site.portfolio)} target="_blank" rel="noreferrer">
+            View portfolio
+          </a>
           <a className="btn btn-ghost" href={`mailto:${site.email}`}>
             Email me
           </a>
